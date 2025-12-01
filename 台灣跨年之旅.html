@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>台灣跨年之旅</title>
+    
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Config Tailwind for Muji Style -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        muji: {
+                            bg: '#f9f9f9',      /* Off-white background */
+                            card: '#ffffff',    /* Pure white cards */
+                            text: '#4a4a4a',    /* Soft dark gray text */
+                            accent: '#7d7d7d',  /* Muted gray for secondary */
+                            highlight: '#a64a4a', /* Muted red for importance */
+                            border: '#e5e5e5'   /* Light gray border */
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f7f7f7;
+            color: #4a4a4a;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Hide Scrollbar but allow scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .page-content {
+            padding-bottom: 80px; /* Space for bottom nav */
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .page-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timeline-line {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e5e5e5;
+            z-index: 0;
+        }
+        /* Custom Input Style */
+        .muji-input {
+            appearance: none;
+            border: 1px solid #e5e5e5;
+            padding: 10px 15px;
+            border-radius: 8px;
+            width: 100%;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .muji-input:focus {
+            border-color: #a0a0a0;
+        }
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #a64a4a;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-muji-border shadow-sm h-14 flex items-center justify-center">
+        <h1 class="text-lg font-medium tracking-widest text-muji-text">台灣跨年之旅</h1>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-16 px-4 max-w-md mx-auto min-h-screen">
+
+        <!-- ================= PLAN SECTION ================= -->
+        <div id="plan" class="page-content active">
+            
+            <!-- Flight Card -->
+            <div class="bg-white rounded-xl p-5 shadow-soft mb-6 border border-muji-border">
+                <h2 class="text-sm font-bold text-muji-highlight mb-3 uppercase tracking-wider"><i class="fa-solid fa-plane-up mr-2"></i>航班資訊</h2>
+                <div class="flex justify-between items-center mb-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">HKG</div>
+                        <div class="text-xs text-gray-400">26/12 21:50</div>
+                    </div>
+                    <div class="flex-1 px-4 text-center">
+                        <i class="fa-solid fa-arrow-right text-gray-300"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">KHH</div>
+                        <div class="text-xs text-gray-400">23:15</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center border-t border-dashed border-gray-200 pt-3">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">KHH</div>
+                        <div class="text-xs text-gray-400">1/1 19:25</div>
+                    </div>
+                    <div class="flex-1 px-4 text-center">
+                        <i class="fa-solid fa-arrow-right text-gray-300"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">HKG</div>
+                        <div class="text-xs text-gray-400">21:10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accommodation -->
+            <div class="bg-white rounded-xl p-5 shadow-soft mb-6 border border-muji-border">
+                <h2 class="text-sm font-bold text-muji-accent mb-3 uppercase tracking-wider"><i class="fa-solid fa-bed mr-2"></i>住宿</h2>
+                <ul class="text-sm space-y-3">
+                    <li class="flex flex-col">
+                        <span class="font-bold text-gray-800">高雄 (26-27, 30-1)</span>
+                        <a href="https://www.google.com/maps/search/?api=1&query=高雄前金區六合二路279號" target="_blank" class="text-gray-500 hover:text-muji-highlight"><i class="fa-solid fa-location-dot mr-1"></i>六合二路279號</a>
+                    </li>
+                    <li class="flex flex-col">
+                        <span class="font-bold text-gray-800">嘉義 (27-28)</span>
+                        <a href="https://www.google.com/maps/search/?api=1&query=嘉義市文化路294號" target="_blank" class="text-gray-500 hover:text-muji-highlight"><i class="fa-solid fa-location-dot mr-1"></i>文化路294號</a>
+                    </li>
+                    <li class="flex flex-col">
+                        <span class="font-bold text-gray-800">台南 (28-30)</span>
+                        <a href="https://www.google.com/maps/search/?api=1&query=台南中西區康樂街156號5樓" target="_blank" class="text-gray-500 hover:text-muji-highlight"><i class="fa-solid fa-location-dot mr-1"></i>康樂街156號5樓</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <div class="timeline-line"></div>
+                
+                <!-- Day 1 -->
+                <div class="relative pl-8 mb-8">
+                    <div class="absolute left-0 w-8 h-8 bg-muji-bg border-2 border-gray-300 rounded-full flex items-center justify-center text-xs font-bold text-gray-500 z-10">26</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-border">
+                        <h3 class="font-bold mb-1">抵達高雄</h3>
+                        <p class="text-sm text-gray-500 mb-2">入住高雄</p>
+                        <div class="text-xs text-muji-highlight"><i class="fa-solid fa-clock mr-1"></i>23:15 抵達 KHH 機場</div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="relative pl-8 mb-8">
+                    <div class="absolute left-0 w-8 h-8 bg-white border-2 border-gray-800 rounded-full flex items-center justify-center text-xs font-bold text-gray-800 z-10">27</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-border">
+                        <h3 class="font-bold mb-1">嘉義文化之旅 <span class="text-xs bg-gray-200 px-2 py-0.5 rounded text-gray-600 ml-1">租車</span></h3>
+                        <div class="space-y-2 mt-2">
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-muji-highlight font-bold">早</span> 機場租車出發</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 嘉義火雞肉飯</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm flex justify-between items-center">
+                                <div><span class="text-gray-600 font-bold">午</span> 故宮南院</div>
+                                <a href="https://www.google.com/maps/search/?api=1&query=嘉義故宮南院" target="_blank" class="text-xs text-blue-500"><i class="fa-solid fa-map-location-dot"></i> 地圖</a>
+                            </div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">晚</span> 林聰明沙鍋魚頭 + 文化路夜市</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="relative pl-8 mb-8">
+                    <div class="absolute left-0 w-8 h-8 bg-white border-2 border-gray-800 rounded-full flex items-center justify-center text-xs font-bold text-gray-800 z-10">28</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-border">
+                        <h3 class="font-bold mb-1">阿里山與台南</h3>
+                        <div class="space-y-2 mt-2">
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">早</span> 阿里山 奮起湖老街</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 檜意森活村</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">晚</span> 台南花園夜市</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm border-l-2 border-muji-highlight"><span class="text-muji-highlight font-bold">宵</span> 晶英酒店「三十六計」</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="relative pl-8 mb-8">
+                    <div class="absolute left-0 w-8 h-8 bg-white border-2 border-gray-800 rounded-full flex items-center justify-center text-xs font-bold text-gray-800 z-10">29</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-border">
+                        <h3 class="font-bold mb-1">台南古都巡禮</h3>
+                        <div class="space-y-2 mt-2">
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">早</span> 丹丹漢堡</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm flex justify-between items-center">
+                                <div><span class="text-gray-600 font-bold">中</span> 奇美博物館</div>
+                                <a href="https://www.google.com/search?q=奇美博物館+食記" target="_blank" class="text-xs text-gray-400"><i class="fa-solid fa-utensils"></i> 食記</a>
+                            </div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 牛肉湯 + 蝦卷 + 布丁</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">晚</span> 安平老街 / 漁光島日落</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">晚</span> 神農街滷肉飯</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="relative pl-8 mb-8">
+                    <div class="absolute left-0 w-8 h-8 bg-white border-2 border-gray-800 rounded-full flex items-center justify-center text-xs font-bold text-gray-800 z-10">30</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-border">
+                        <h3 class="font-bold mb-1">返回高雄</h3>
+                        <div class="space-y-2 mt-2">
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 駁二特區</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">茶</span> 特色冰 + 旗津三文魚</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">晚</span> 旗津海產 / 炮台日落</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm border-l-2 border-muji-highlight"><span class="text-muji-highlight font-bold">宵</span> 新畫坊餐酒館</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 6 -->
+                <div class="relative pl-8 mb-8">
+                    <div class="absolute left-0 w-8 h-8 bg-muji-highlight border-none rounded-full flex items-center justify-center text-xs font-bold text-white z-10">31</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-highlight">
+                        <h3 class="font-bold mb-1 text-muji-highlight">跨年夜</h3>
+                        <div class="space-y-2 mt-2">
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 旭集 (Buffet)</div>
+                            <div class="bg-red-50 p-2 rounded text-sm font-bold text-red-800"><i class="fa-solid fa-champagne-glasses mr-2"></i>高雄跨年倒數</div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Day 7 -->
+                 <div class="relative pl-8 mb-20">
+                    <div class="absolute left-0 w-8 h-8 bg-muji-bg border-2 border-gray-300 rounded-full flex items-center justify-center text-xs font-bold text-gray-500 z-10">1</div>
+                    <div class="bg-white p-4 rounded-lg shadow-soft border border-muji-border">
+                        <h3 class="font-bold mb-1">返程</h3>
+                        <div class="space-y-2 mt-2">
+                            <div class="bg-gray-50 p-2 rounded text-sm border-l-4 border-red-400"><span class="text-gray-600 font-bold">早</span> 還車</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 新堀江商圈 皮蛋麵</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-gray-600 font-bold">午</span> 鈴鹿賽道樂園 / 草衙道</div>
+                            <div class="bg-gray-50 p-2 rounded text-sm"><span class="text-muji-highlight font-bold">晚</span> 前往機場回港</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= GUIDE SECTION ================= -->
+        <div id="guide" class="page-content">
+            <h2 class="text-2xl font-light mb-6 text-center tracking-widest border-b pb-4">深 度 導 覽</h2>
+            
+            <!-- Spot 1 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-soft mb-8 border border-muji-border">
+                <div class="h-40 bg-gray-200 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-stone-300 flex items-center justify-center text-stone-500 font-serif text-xl tracking-widest">故宮南院</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">國立故宮博物院南部院區</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed text-justify">
+                        位於嘉義縣太保市，定位為「亞洲藝術文化博物館」。建築設計靈感源自中國水墨畫的濃墨、飛白與渲染三種筆法，行雲流水的曲線非常適合拍照。別忘了參觀至寶「肉形石」。
+                    </p>
+                    <div class="bg-gray-50 p-3 rounded text-xs text-gray-500">
+                        <i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i>冷知識：南院的人工湖景觀非常壯觀，建議黃昏時分散步。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spot 2 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-soft mb-8 border border-muji-border">
+                 <!-- OpenStreetMap Iframe -->
+                 <div class="h-48 w-full bg-gray-100">
+                    <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=120.2241%2C22.9328%2C120.2281%2C22.9368&amp;layer=mapnik&amp;marker=22.9348%2C120.2261"></iframe>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">奇美博物館</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed text-justify">
+                        台灣館藏最豐富的私人博物館。外觀彷彿將整座凡爾賽宮搬到台南，希臘神話雕像群與阿波羅噴泉是必拍景點。館內收藏西洋藝術、樂器、兵器與動物標本。
+                    </p>
+                </div>
+            </div>
+
+             <!-- Spot 3 -->
+             <div class="bg-white rounded-xl overflow-hidden shadow-soft mb-8 border border-muji-border">
+                <div class="h-40 bg-gray-200 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-stone-300 flex items-center justify-center text-stone-500 font-serif text-xl tracking-widest">駁二藝術特區</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">駁二藝術特區</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed text-justify">
+                        前身為高雄港倉庫，現已成為文創與藝術的集散地。可以搭乘輕軌穿梭其中，或是走過大港橋欣賞旋轉橋秀。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= WALLET SECTION ================= -->
+        <div id="wallet" class="page-content">
+            
+            <!-- Exchange Rate Calculator -->
+            <div class="bg-stone-800 text-white rounded-xl p-5 shadow-lg mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs uppercase tracking-widest text-stone-400">Rate Calculator</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-stone-400">匯率 (TWD -> HKD):</span>
+                        <input type="number" id="exchangeRate" value="0.25" step="0.01" class="bg-stone-700 text-white w-16 text-center rounded px-1 py-0.5 text-sm border-none outline-none">
+                    </div>
+                </div>
+                
+                <!-- Calculator Input -->
+                <div class="relative mb-2">
+                    <input type="text" id="calcInput" placeholder="輸入台幣算式 (如 500+50*2)" class="w-full bg-stone-900 text-right text-2xl p-3 rounded-lg text-white font-mono border border-stone-700 outline-none focus:border-stone-500">
+                    <span class="absolute left-3 top-4 text-stone-500 text-sm">TWD</span>
+                </div>
+                
+                <div class="flex justify-between items-end">
+                    <div class="text-stone-400 text-sm">
+                        = <span id="calcResultHKD" class="text-xl text-yellow-500 font-bold font-mono">0.00</span> HKD
+                    </div>
+                    <button onclick="calculateAndFill()" class="bg-stone-600 hover:bg-stone-500 text-white px-4 py-1.5 rounded-lg text-sm transition">
+                        填入記帳
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="bg-white rounded-xl p-5 shadow-soft mb-6 border border-muji-border relative">
+                <!-- AI Badge -->
+                <div class="absolute -top-3 -right-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-[10px] px-2 py-1 rounded-full shadow-md z-10 flex items-center">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Gemini AI Powered
+                </div>
+
+                <h3 class="font-bold mb-3 text-sm">新增消費</h3>
+                <div class="grid grid-cols-3 gap-3 mb-3">
+                    <input type="text" id="expenseItem" placeholder="品項 (如: 晚餐)" class="col-span-2 muji-input text-sm">
+                    <input type="number" id="expenseAmount" placeholder="TWD" class="col-span-1 muji-input text-sm">
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <!-- Photo Upload -->
+                        <label class="flex items-center space-x-2 cursor-pointer bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-lg transition">
+                            <i class="fa-solid fa-camera text-gray-500"></i>
+                            <span class="text-xs text-gray-600">上傳</span>
+                            <input type="file" id="expensePhoto" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoSelect(this)">
+                        </label>
+                        
+                        <!-- AI Analysis Button -->
+                        <button id="aiAnalyzeBtn" onclick="analyzeReceiptWithGemini()" class="hidden bg-purple-100 text-purple-600 px-3 py-2 rounded-lg text-xs font-bold hover:bg-purple-200 transition flex items-center">
+                            <i class="fa-solid fa-sparkles mr-1"></i> AI 辨識
+                        </button>
+                        <div id="aiLoading" class="hidden ml-2"><div class="spinner border-purple-500 border-t-purple-200"></div></div>
+                    </div>
+                    
+                    <button onclick="addExpense()" class="bg-muji-text text-white px-6 py-2 rounded-lg text-sm shadow-md hover:bg-black transition">
+                        記錄
+                    </button>
+                </div>
+                <div id="photoFileName" class="text-xs text-gray-400 mt-2 truncate"></div>
+            </div>
+
+            <!-- Expense List -->
+            <div class="mb-4 flex justify-between items-end">
+                <h3 class="font-bold text-lg">消費明細</h3>
+                <div class="text-right">
+                    <div class="text-xs text-gray-400">總支出</div>
+                    <div class="text-sm font-bold"><span id="totalTWD">0</span> TWD (<span id="totalHKD">0</span> HKD)</div>
+                </div>
+            </div>
+
+            <div id="expenseList" class="space-y-3 pb-20">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+
+        <!-- ================= LISTS SECTION ================= -->
+        <div id="lists" class="page-content">
+            
+            <!-- Check List -->
+            <div class="bg-white rounded-xl p-5 shadow-soft mb-6 border border-muji-border">
+                <h2 class="text-sm font-bold text-muji-accent mb-4 uppercase tracking-wider">行前清單</h2>
+                <div class="space-y-3" id="checklistContainer">
+                    <!-- Checkbox items rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Memos -->
+            <div class="bg-white rounded-xl p-5 shadow-soft mb-6 border border-muji-border">
+                <h2 class="text-sm font-bold text-muji-accent mb-4 uppercase tracking-wider">個人備忘錄</h2>
+                <div class="flex mb-4">
+                    <input type="text" id="memoInput" placeholder="輸入文字或網址..." class="muji-input text-sm rounded-r-none border-r-0">
+                    <button onclick="addMemo()" class="bg-gray-200 text-gray-600 px-4 rounded-r-lg border border-l-0 border-gray-300">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div id="memoList" class="space-y-2">
+                    <!-- Memos rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= INFO SECTION ================= -->
+        <div id="info" class="page-content">
+            <h2 class="text-2xl font-light mb-6 text-center tracking-widest border-b pb-4">實 用 資 訊</h2>
+
+             <!-- Gemini AI Guide -->
+             <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-5 shadow-soft border border-indigo-100 mb-6">
+                <h3 class="font-bold mb-3 text-indigo-800 flex items-center">
+                    <i class="fa-solid fa-robot mr-2 text-indigo-500"></i> ✨ AI 隨身導遊
+                </h3>
+                <div class="bg-white rounded-lg p-3 h-32 overflow-y-auto mb-3 text-sm text-gray-600 border border-gray-100" id="aiChatResponse">
+                    你好！我是你的 AI 旅遊助手。想知道高雄哪裡好玩？還是想找台南的美食？隨時問我！
+                </div>
+                <div class="flex">
+                    <input type="text" id="aiChatInput" placeholder="問問看：附近有什麼好吃的？" class="flex-1 border border-gray-200 rounded-l-lg px-3 py-2 text-sm outline-none focus:border-indigo-300">
+                    <button onclick="askAIGuide()" class="bg-indigo-500 text-white px-4 rounded-r-lg text-sm hover:bg-indigo-600 transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <a href="https://www.cwa.gov.tw/V8/C/" target="_blank" class="bg-blue-50 p-4 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-blue-100">
+                    <i class="fa-solid fa-cloud-sun text-3xl text-blue-400 mb-2"></i>
+                    <span class="font-bold text-gray-700">氣象預報</span>
+                    <span class="text-xs text-gray-400">中央氣象署</span>
+                </a>
+                <a href="tel:110" class="bg-red-50 p-4 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-red-100">
+                    <i class="fa-solid fa-user-shield text-3xl text-red-400 mb-2"></i>
+                    <span class="font-bold text-gray-700">警察局</span>
+                    <span class="text-xs text-gray-400">直撥 110</span>
+                </a>
+                <a href="tel:119" class="bg-red-50 p-4 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-red-100">
+                    <i class="fa-solid fa-truck-medical text-3xl text-red-400 mb-2"></i>
+                    <span class="font-bold text-gray-700">救護車</span>
+                    <span class="text-xs text-gray-400">直撥 119</span>
+                </a>
+                <div class="bg-yellow-50 p-4 rounded-xl flex flex-col items-center justify-center text-center shadow-sm border border-yellow-100">
+                    <i class="fa-solid fa-taxi text-3xl text-yellow-500 mb-2"></i>
+                    <span class="font-bold text-gray-700">叫車</span>
+                    <span class="text-xs text-gray-400">Uber / 55688</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 shadow-soft border border-muji-border">
+                <h3 class="font-bold mb-3"><i class="fa-solid fa-circle-exclamation text-muji-highlight mr-2"></i>注意事項</h3>
+                <ul class="list-disc list-inside text-sm text-gray-600 space-y-2">
+                    <li>入境攜帶現金上限：新台幣10萬元、人民幣2萬元、外幣等值1萬美元。</li>
+                    <li>肉類製品（含真空包裝）嚴禁攜帶入境，違者重罰。</li>
+                    <li>電壓為 110V，插座為兩孔扁插頭（與美國/日本相同）。</li>
+                    <li>搭乘大眾運輸工具（捷運、公車）禁止飲食。</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe pt-2 px-2 z-50 flex justify-around items-center h-[70px] pb-4">
+        <button onclick="switchTab('plan')" class="nav-btn active flex flex-col items-center space-y-1 w-1/5 text-muji-text">
+            <i class="fa-regular fa-calendar-days text-xl"></i>
+            <span class="text-[10px]">行程</span>
+        </button>
+        <button onclick="switchTab('guide')" class="nav-btn flex flex-col items-center space-y-1 w-1/5 text-gray-400">
+            <i class="fa-solid fa-book-open text-xl"></i>
+            <span class="text-[10px]">導覽</span>
+        </button>
+        <button onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center space-y-1 w-1/5 text-gray-400">
+            <i class="fa-solid fa-wallet text-xl"></i>
+            <span class="text-[10px]">記帳</span>
+        </button>
+        <button onclick="switchTab('lists')" class="nav-btn flex flex-col items-center space-y-1 w-1/5 text-gray-400">
+            <i class="fa-solid fa-list-check text-xl"></i>
+            <span class="text-[10px]">清單</span>
+        </button>
+        <button onclick="switchTab('info')" class="nav-btn flex flex-col items-center space-y-1 w-1/5 text-gray-400">
+            <i class="fa-solid fa-circle-info text-xl"></i>
+            <span class="text-[10px]">資訊</span>
+        </button>
+    </nav>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ================= STATE & INIT =================
+        const APP_ID = 'TW_TRIP_V1_';
+        
+        // --- GEMINI API CONFIG ---
+        const apiKey = ""; // Runtime Environment will provide this
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        const defaultChecklist = [
+            { text: '護照', checked: false },
+            { text: '入台證', checked: false },
+            { text: '足夠現金', checked: false },
+            { text: 'Sim 卡 / 漫遊', checked: false },
+            { text: '換洗衣物', checked: false },
+            { text: '充電器 / 行動電源', checked: false },
+            { text: '轉換插頭 (兩腳扁插)', checked: false }
+        ];
+
+        let state = {
+            expenses: JSON.parse(localStorage.getItem(APP_ID + 'expenses')) || [],
+            checklist: JSON.parse(localStorage.getItem(APP_ID + 'checklist')) || defaultChecklist,
+            memos: JSON.parse(localStorage.getItem(APP_ID + 'memos')) || [],
+            exchangeRate: parseFloat(localStorage.getItem(APP_ID + 'rate')) || 0.25
+        };
+
+        // Initialize
+        document.getElementById('exchangeRate').value = state.exchangeRate;
+        renderExpenses();
+        renderChecklist();
+        renderMemos();
+
+        // ================= GEMINI API HELPER =================
+        async function callGemini(promptText, imageBase64 = null) {
+            const parts = [{ text: promptText }];
+            if (imageBase64) {
+                // Remove data URL prefix if present
+                const cleanBase64 = imageBase64.replace(/^data:image\/(png|jpg|jpeg);base64,/, "");
+                parts.push({
+                    inlineData: {
+                        mimeType: "image/jpeg",
+                        data: cleanBase64
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ parts: parts }]
+            };
+
+            // Retry logic
+            const maxRetries = 3;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(GEMINI_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，我現在無法回答。";
+                } catch (error) {
+                    console.error('Gemini API Error:', error);
+                    if (i === maxRetries - 1) return null; // Fail
+                    await new Promise(r => setTimeout(r, 1000 * Math.pow(2, i))); // Exponential backoff
+                }
+            }
+        }
+
+        // ================= AI FEATURES =================
+
+        // 1. Receipt Analysis
+        async function analyzeReceiptWithGemini() {
+            if (!currentPhotoBase64) {
+                alert("請先上傳照片！");
+                return;
+            }
+
+            const btn = document.getElementById('aiAnalyzeBtn');
+            const loader = document.getElementById('aiLoading');
+            
+            btn.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            const prompt = `
+                You are a receipt scanner. Look at this image. 
+                1. Identify the Main Item name (short summary).
+                2. Identify the Total Amount (number only).
+                3. Return ONLY a JSON object: {"item": "String", "amount": Number}.
+                If you cannot find a total, return null.
+            `;
+
+            try {
+                const resultText = await callGemini(prompt, currentPhotoBase64);
+                // Clean the markdown json block if exists
+                const cleanJson = resultText.replace(/```json|```/g, '').trim();
+                const data = JSON.parse(cleanJson);
+
+                if (data && data.amount) {
+                    document.getElementById('expenseItem').value = data.item || "未知名稱";
+                    document.getElementById('expenseAmount').value = data.amount;
+                    alert("✨ 辨識成功！請確認金額。");
+                } else {
+                    alert("無法辨識金額，請手動輸入。");
+                }
+            } catch (e) {
+                console.error(e);
+                alert("AI 辨識失敗，請稍後再試。");
+            } finally {
+                loader.classList.add('hidden');
+                btn.classList.remove('hidden');
+            }
+        }
+
+        // 2. AI Travel Guide
+        async function askAIGuide() {
+            const input = document.getElementById('aiChatInput');
+            const responseDiv = document.getElementById('aiChatResponse');
+            const question = input.value.trim();
+
+            if (!question) return;
+
+            // Add User Question
+            responseDiv.innerHTML += `<div class="mt-2 text-right"><span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded inline-block text-left">${question}</span></div>`;
+            responseDiv.scrollTop = responseDiv.scrollHeight;
+            input.value = '';
+
+            // Loading state
+            const loadingId = 'loading-' + Date.now();
+            responseDiv.innerHTML += `<div id="${loadingId}" class="mt-2 text-left"><span class="text-gray-400 text-xs"><i class="fa-solid fa-spinner fa-spin"></i> 思考中...</span></div>`;
+            responseDiv.scrollTop = responseDiv.scrollHeight;
+
+            const prompt = `
+                你是一位專業的台灣在地導遊。請用繁體中文回答遊客的問題。
+                問題：${question}
+                回答要求：親切、簡短（100字以內）、實用。
+            `;
+
+            const answer = await callGemini(prompt);
+            
+            // Remove loading
+            document.getElementById(loadingId).remove();
+
+            // Add AI Answer
+            responseDiv.innerHTML += `<div class="mt-2 text-left"><span class="bg-gray-100 text-gray-800 px-2 py-1 rounded inline-block shadow-sm">🤖 ${answer}</span></div>`;
+            responseDiv.scrollTop = responseDiv.scrollHeight;
+        }
+
+
+        // ================= NAVIGATION =================
+        function switchTab(tabId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(el => el.classList.remove('active'));
+            // Show target page
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update Nav Icons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-muji-text');
+                btn.classList.add('text-gray-400');
+            });
+            event.currentTarget.classList.remove('text-gray-400');
+            event.currentTarget.classList.add('text-muji-text');
+
+            window.scrollTo(0,0);
+        }
+
+        // ================= WALLET LOGIC =================
+        
+        // Calculator Logic
+        const calcInput = document.getElementById('calcInput');
+        
+        // Listen to rate change
+        document.getElementById('exchangeRate').addEventListener('change', (e) => {
+            state.exchangeRate = parseFloat(e.target.value);
+            localStorage.setItem(APP_ID + 'rate', state.exchangeRate);
+            updateCalcResult(); // Re-calc current input
+            renderExpenses(); // Re-render list with new rate
+        });
+
+        // Listen to calculator input
+        calcInput.addEventListener('input', updateCalcResult);
+
+        function updateCalcResult() {
+            const val = calcInput.value;
+            const resultDisplay = document.getElementById('calcResultHKD');
+            
+            try {
+                // Safe eval for simple math (numbers and + - * / only)
+                if (!/^[0-9+\-*/().\s]*$/.test(val)) {
+                    throw new Error("Invalid characters");
+                }
+                const twd = eval(val) || 0;
+                const hkd = (twd * state.exchangeRate).toFixed(2);
+                resultDisplay.innerText = hkd;
+            } catch (e) {
+                resultDisplay.innerText = "---";
+            }
+        }
+
+        function calculateAndFill() {
+            const val = calcInput.value;
+            try {
+                const total = eval(val);
+                if (total) {
+                    document.getElementById('expenseAmount').value = total;
+                    calcInput.value = '';
+                    document.getElementById('calcResultHKD').innerText = '0.00';
+                }
+            } catch(e) {}
+        }
+
+        // Image Handling
+        let currentPhotoBase64 = null;
+
+        function handlePhotoSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('photoFileName').innerText = file.name;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Compress image using Canvas
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        
+                        // Resize logic (Max 800px width)
+                        const MAX_WIDTH = 800;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > MAX_WIDTH) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        // Compress to JPEG 0.6
+                        currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.6);
+
+                        // Show AI Button
+                        document.getElementById('aiAnalyzeBtn').classList.remove('hidden');
+                    };
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addExpense() {
+            const item = document.getElementById('expenseItem').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+
+            if (!item || !amount) {
+                alert('請輸入項目與金額');
+                return;
+            }
+
+            const expense = {
+                id: Date.now(),
+                item,
+                amount, // TWD
+                date: new Date().toLocaleDateString('zh-HK'),
+                photo: currentPhotoBase64
+            };
+
+            state.expenses.unshift(expense); // Add to top
+            saveExpenses();
+            renderExpenses();
+
+            // Reset Form
+            document.getElementById('expenseItem').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expensePhoto').value = '';
+            document.getElementById('photoFileName').innerText = '';
+            document.getElementById('aiAnalyzeBtn').classList.add('hidden'); // Hide AI btn
+            currentPhotoBase64 = null;
+        }
+
+        function deleteExpense(id) {
+            if(confirm('確定刪除此筆紀錄？')) {
+                state.expenses = state.expenses.filter(e => e.id !== id);
+                saveExpenses();
+                renderExpenses();
+            }
+        }
+
+        function saveExpenses() {
+            try {
+                localStorage.setItem(APP_ID + 'expenses', JSON.stringify(state.expenses));
+            } catch (e) {
+                alert('儲存失敗：空間不足 (可能是照片太多)');
+            }
+        }
+
+        function renderExpenses() {
+            const list = document.getElementById('expenseList');
+            list.innerHTML = '';
+            let totalTWD = 0;
+
+            state.expenses.forEach(exp => {
+                totalTWD += exp.amount;
+                const hkd = (exp.amount * state.exchangeRate).toFixed(1);
+                
+                const photoHtml = exp.photo 
+                    ? `<img src="${exp.photo}" class="w-12 h-12 object-cover rounded-lg border border-gray-200" onclick="showImage('${exp.photo}')">` 
+                    : `<div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-300"><i class="fa-solid fa-image"></i></div>`;
+
+                const html = `
+                    <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            ${photoHtml}
+                            <div>
+                                <div class="font-bold text-gray-800">${exp.item}</div>
+                                <div class="text-xs text-gray-400">${exp.date}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-stone-700">$${exp.amount} <span class="text-xs font-normal text-gray-400">TWD</span></div>
+                            <div class="text-xs text-gray-500">≈ $${hkd} HKD</div>
+                            <button onclick="deleteExpense(${exp.id})" class="text-[10px] text-red-300 mt-1">刪除</button>
+                        </div>
+                    </div>
+                `;
+                list.innerHTML += html;
+            });
+
+            document.getElementById('totalTWD').innerText = totalTWD;
+            document.getElementById('totalHKD').innerText = (totalTWD * state.exchangeRate).toFixed(0);
+        }
+
+        function showImage(src) {
+            // Simple modal to view image
+            const win = window.open("", "_blank");
+            win.document.write(`<img src="${src}" style="width:100%">`);
+        }
+
+        // ================= CHECKLIST LOGIC =================
+        function toggleCheck(index) {
+            state.checklist[index].checked = !state.checklist[index].checked;
+            localStorage.setItem(APP_ID + 'checklist', JSON.stringify(state.checklist));
+            renderChecklist();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            container.innerHTML = '';
+            state.checklist.forEach((item, index) => {
+                const isChecked = item.checked;
+                const html = `
+                    <div onclick="toggleCheck(${index})" class="flex items-center p-3 rounded-lg border cursor-pointer transition ${isChecked ? 'bg-gray-50 border-gray-100' : 'bg-white border-gray-200'}">
+                        <div class="w-5 h-5 rounded border flex items-center justify-center mr-3 ${isChecked ? 'bg-muji-text border-muji-text' : 'border-gray-300'}">
+                            ${isChecked ? '<i class="fa-solid fa-check text-white text-xs"></i>' : ''}
+                        </div>
+                        <span class="${isChecked ? 'text-gray-400 line-through' : 'text-gray-700'}">${item.text}</span>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // ================= MEMO LOGIC =================
+        function addMemo() {
+            const input = document.getElementById('memoInput');
+            const text = input.value.trim();
+            if(!text) return;
+
+            state.memos.unshift({ id: Date.now(), content: text });
+            localStorage.setItem(APP_ID + 'memos', JSON.stringify(state.memos));
+            input.value = '';
+            renderMemos();
+        }
+
+        function deleteMemo(id) {
+            state.memos = state.memos.filter(m => m.id !== id);
+            localStorage.setItem(APP_ID + 'memos', JSON.stringify(state.memos));
+            renderMemos();
+        }
+
+        function renderMemos() {
+            const list = document.getElementById('memoList');
+            list.innerHTML = '';
+            
+            state.memos.forEach(memo => {
+                // Detect URL
+                let contentHtml = memo.content;
+                const urlRegex = /(https?:\/\/[^\s]+)/g;
+                if (urlRegex.test(memo.content)) {
+                    contentHtml = memo.content.replace(urlRegex, (url) => {
+                        return `<a href="${url}" target="_blank" class="text-blue-500 underline text-sm block mt-1"><i class="fa-solid fa-link mr-1"></i>開啟連結</a>`;
+                    });
+                }
+
+                const html = `
+                    <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-100 relative group">
+                        <div class="text-gray-700 text-sm whitespace-pre-wrap pr-6">${contentHtml}</div>
+                        <button onclick="deleteMemo(${memo.id})" class="absolute top-2 right-2 text-gray-300 hover:text-red-400">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+                list.innerHTML += html;
+            });
+        }
+
+    </script>
+</body>
+</html>
